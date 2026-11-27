@@ -14,18 +14,18 @@ summary: Im Regelkatalog in NetApp Workload Factory lassen sich benutzerdefinier
 
 
 [role="lead"]
-Der Regelkatalog in NetApp Workload Factory bietet Ihnen einen zentralen Ort, um alle Ihre benutzerdefinierten Architekturregeln zu managen. Sie können Regeldetails und -ergebnisse einsehen, Regeln bearbeiten, Schnelltests durchführen, geplante Auswertungen pausieren oder fortsetzen und nicht mehr benötigte Regeln löschen.
+Der Regelkatalog in NetApp Workload Factory bietet Ihnen eine zentrale Möglichkeit, alle Ihre benutzerdefinierten Architekturregeln zu managen. Sie können Regeldetails und -ergebnisse einsehen, Regeln bearbeiten, Benachrichtigungen für geplante Ausführungen aktivieren, Schnelltests durchführen, geplante Auswertungen pausieren oder fortsetzen und nicht mehr benötigte Regeln löschen.
 
 
 
 [[view-the-rules-catalog]]
 == Regelkatalog anzeigen
 
-Der Regelkatalog zeigt alle von Ihnen erstellten Regeln, deren Status, Zeitplan und neuesten Ergebnisse an.
+Im Regelkatalog werden alle von Ihnen erstellten Regeln, deren Status, Zeitplan, die neuesten Ergebnisse und der Status der Benachrichtigungen angezeigt.
 
 .Schritte
 . Melden Sie sich mit einem der link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["Konsolenerfahrungen"^]an.
-. Sie wählen das Menü image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] und anschließend *Well-architected* > *Rule Errichter*.
+. Anschließend erfolgt im Menü image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] die Auswahl von *Gut strukturiert* > *Benutzerdefinierte Regeln*.
 . Über *Ihre Regeln anzeigen* lässt sich der Regelkatalog öffnen.
 
 
@@ -43,6 +43,29 @@ Die Ergebnisse zeigen, welche Ressourcen Ihrer Regel folgen und welche nicht.
 
 
 Wenn die Überprüfung für einige Elemente fehlgeschlagen ist, zeigt die Fehlermeldung den Grund an. Häufige Gründe sind Verbindungsprobleme, fehlende Berechtigungen oder eine nicht eingerichtete Verknüpfung.
+
+
+
+[[receive-notifications-for-a-scheduled-custom-rule]]
+== Benachrichtigungen für eine geplante benutzerdefinierte Regel
+
+Sie werden benachrichtigt, wenn eine geplante benutzerdefinierte Regel abgeschlossen ist, sodass Sie die Ergebnisse überprüfen können, ohne sich anmelden zu müssen.
+
+Benachrichtigungen sind standardmäßig deaktiviert und müssen für jede Regel einzeln aktiviert werden. Nach jedem geplanten Lauf sendet Workload Factory eine Benachrichtigung über die für das Konto eingerichteten Kanäle. Jeder Benutzer des Kontos kann Benachrichtigungen aktivieren oder deaktivieren. Bei manuellen Tests werden keine Benachrichtigungen gesendet.
+
+.Bevor Sie beginnen
+Prüfen, ob die Regel nach einem Zeitplan ausgeführt werden kann und ob Ihr Konto Benachrichtigungen senden kann.
+
+* Diese Einstellung kann nur geändert werden, wenn die Regel geplant ist.
+* Der Benachrichtigungsdienst von Workload Factory ist aktiviert. link:https://docs.netapp.com/us-en/workload-setup-admin/configure-notifications.html["Konfiguration von Benachrichtigungen in Workload Factory"^].
+
+
+.Schritte
+. Im Regelkatalog wird die gewünschte Regel ausgewählt.
+. Falls *Notify me* nicht verfügbar ist, weil die Regel nicht geplant ist, ist nach dem Planen der Regel ein erneutes Öffnen erforderlich.
+. Wenn *Notify me* nicht verfügbar ist, weil Benachrichtigungen nicht eingerichtet sind, sollten Sie zunächst Benachrichtigungen für das Konto konfigurieren und anschließend die Regel erneut öffnen.
+. Nach dem Aktivieren von *Notify me* lässt sich auswählen, ob Benachrichtigungen für jede geplante Ausführung oder nur für Ausführungen erfolgen, die fehlschlagen oder teilweise erfolgreich sind.
+
 
 
 
@@ -81,14 +104,14 @@ Das System zeigt vor dem Speichern an, was sich gegenüber der aktuellen Regel g
 
 
 
-Während der Bearbeitung einer Regel wird sie Ihnen als „Wird bearbeitet“ angezeigt. Andere Benutzer sehen weiterhin die aktuell geplante Regel, und geplante Ausführungen werden normal fortgesetzt, bis Sie die Änderungen speichern.
+Während Sie eine Regel bearbeiten, wird diese Ihnen als *Editing* angezeigt. Andere Benutzer sehen weiterhin die aktuell geplante Regel, und geplante Ausführungen laufen normal weiter, bis Sie die Änderungen speichern. Das Bearbeiten einer Regel aktiviert oder deaktiviert ihre Benachrichtigungen nicht.
 
 
 
 [[pause-a-rule]]
 == Eine Regel pausieren
 
-Durch das Anhalten einer Regel werden deren Auswertungen gestoppt, ohne die Regel zu löschen. Angehaltene Regeln bleiben im Katalog erhalten und können jederzeit wieder aufgenommen werden.
+Durch das Pausieren einer Regel werden deren Auswertungen gestoppt, ohne die Regel zu löschen. Pausierte Regeln bleiben im Katalog erhalten und können jederzeit fortgesetzt werden. Das Pausieren einer Regel aktiviert oder deaktiviert deren Benachrichtigungen nicht.
 
 .Schritte
 . Im Regelkatalog erfolgt die Auswahl der Regel, die pausiert werden soll.
@@ -121,7 +144,7 @@ Die Regel wurde aus dem Katalog entfernt. Der gesamte Auswertungsverlauf wird ge
 [[run-a-quick-test]]
 == Ein Schnelltest kann durchgeführt werden
 
-Ein Schnelltest kann jederzeit ausgeführt werden, um die aktuelle Konformität zu überprüfen, ohne auf den nächsten geplanten Lauf warten zu müssen.
+Ein Schnelltest kann jederzeit ausgeführt werden, um die aktuelle Compliance zu prüfen, ohne auf den nächsten geplanten Lauf warten zu müssen. Ein Schnelltest sendet keine Benachrichtigung.
 
 .Schritte
 . Im Regelkatalog können Sie die Regel auswählen, die Sie auswerten möchten.

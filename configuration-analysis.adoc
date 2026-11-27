@@ -33,7 +33,7 @@ Nach Abschluss der täglichen Analyse werden die Konfigurationen im Well-archite
 
 Sie können die Analyse von Konfigurationen ausblenden, die für Ihre Umgebungen nicht relevant sind. Dadurch werden unnötige Warnmeldungen und ungenaue Optimierungsergebnisse vermieden.
 
-Es besteht auch die Möglichkeit, benutzerdefinierte Regeln in einfacher Sprache zu erstellen, um Ihre Umgebungen anhand der Standards Ihres Unternehmens und der NetApp Best Practices zu validieren. Regeln können mit einem Probelauf getestet und anschließend für die Ausführung in Ihren Umgebungen terminiert werden. link:https://docs.netapp.com/us-en/console-well-architected/learn-custom-rules.html["Weitere Informationen zu benutzerdefinierten Regeln"^].
+Sie können auch benutzerdefinierte Regeln in Klartext erstellen, um Ihre Umgebungen anhand der Standards Ihres Unternehmens und der Best Practices von NetApp zu validieren. Sie können eine Regel auf Basis einer unterstützten, gut strukturierten Konfiguration erstellen oder Ihre eigene Eingabeaufforderung verfassen. Regeln lassen sich zunächst mit einem Probelauf testen und anschließend für die Ausführung in Ihren Umgebungen planen. link:learn-custom-rules.html["Weitere Informationen zu benutzerdefinierten Regeln"].
 
 
 
@@ -110,17 +110,13 @@ Eine Erhöhung des Schwellenwerts für die Dateikapazität hilft, das Erreichen 
 +
 Workload Factory empfiehlt, Hosts mit dem Failover-Knoten zu verbinden, um die Konnektivität aufrechtzuerhalten und Unterbrechungen während Failover-Vorgängen zu vermeiden.
 
-* *SAP HANA Snapshot Richtlinie*
+* *DNS- und LDAP-Serverredundanz*
 +
-Bei SAP HANA Volumes senkt die Einstellung der Snapshot-Richtlinie auf "None" die Storage-Kosten und verbessert die Performance für aktive Datenbankdaten.
+Storage VMs, die DNS verwenden, benötigen mindestens zwei DNS-Server, und Storage VMs, die LDAP verwenden, mindestens zwei LDAP-Server. Ein einzelner DNS-Server kann die Namensauflösung und die Domänenauthentifizierung beeinträchtigen. Ein einzelner LDAP-Server kann dazu führen, dass UNIX-Identitätsabfragen fehlschlagen und der NFS- und Multiprotokollzugriff blockiert wird.
 
-* *MySQL Snapshot-Richtlinie*
+* *Datenbank-Snapshot-Richtlinie*
 +
-Bei MySQL Volumes senkt eine auf "None" gesetzte Snapshot-Richtlinie die Storage-Kosten und verbessert die Performance für aktive Datenbankdaten.
-
-* *PostgreSQL Snapshot-Richtlinie*
-+
-Zur Senkung der Storage-Kosten und zur Verbesserung der Performance für aktive Datenbankdaten sollte die Snapshot-Richtlinie für PostgreSQL Volumes auf "None" gesetzt werden.
+Für SAP HANA, MySQL und PostgreSQL Volumes trägt die Einstellung der Snapshot-Richtlinie auf „None“ zur Senkung der Storage-Kosten und zur Verbesserung der Performance aktiver Datenbankdaten bei.
 
 
 
@@ -133,7 +129,7 @@ Sicherheit betont den Schutz von Daten, Systemen und Vermögenswerten durch Risi
 
 * *Schutz vor Ransomware (ARP/AI)*
 +
-NetApp Autonomous Ransomware Protection mit KI (ARP/AI) hilft, Ihre Volumes vor Ransomware-Bedrohungen zu schützen. Workload Factory empfiehlt, ARP/AI für alle Volumes zu aktivieren.
+Die Aktivierung von NetApp Autonomous Ransomware Protection with AI (ARP/AI) auf Volumes schützt diese vor Ransomware-Bedrohungen. Workload Factory empfiehlt die Aktivierung von ARP/AI für alle Volumes.
 
 * *Nicht autorisierter iSCSI-Volume-Zugriff*
 +
@@ -142,10 +138,6 @@ Volumes, die Anwendungsdaten über iSCSI bereitstellen, sollten nicht gleichzeit
 * *ARP/AI-Erkennungslücke bei mehreren Geräten*
 +
 ARP/AI bietet vollständigen Schutz, wenn an ein Volume nur ein Blockgerät angeschlossen ist. Wenn an ein Volume mehrere Blockgeräte angeschlossen sind, verschiebt Workload Factory diese auf neue Volumes, sodass jedes Volume nur noch ein Blockgerät enthält.
-
-* *Bidirektionales CHAP für Kubernetes iSCSI-Backends*
-+
-Für Trident iSCSI-Backends sorgt die bidirektionale CHAP-Authentifizierung dafür, dass sich iSCSI-Initiator und -Ziel gegenseitig authentifizieren. Dies verhindert, dass nicht autorisierte Hosts iSCSI-Sitzungen mit der Storage VM aufbauen.
 
 * *Deaktivierung `showmount` auf der Applikation Storage VM*
 +
@@ -196,13 +188,9 @@ Thin Provisioning für FSx for ONTAP Volumes, die Datenbankinstanzen hosten, kon
 +
 Vor der Verwendung mit AWS MGN ist für FSx for ONTAP Dateisysteme die Konfiguration der erforderlichen AWS Transform MGN (MGN) Konnektivitäts- und API-Authentifizierungseinstellungen erforderlich.
 
-* *Dedizierte Kubernetes Storage VM*
-+
-Eine dedizierte Storage VM für Kubernetes-Workloads erleichtert die Verwaltung. Wenn Kubernetes Storage getrennt gehalten wird, vereinfacht dies die Richtlinienkonfiguration und trägt dazu bei, konsistente Storage-Einstellungen sicherzustellen.
-
 * *Initiatorgruppen-Betriebssystem mit dem Host abgleichen*
 +
-Das Betriebssystem der Initiatorgruppe (igroup) sollte mit dem Betriebssystem des Hosts übereinstimmen, um E/A- oder Performance-Probleme zu vermeiden.
+Der OS-Typ der Initiatorgruppe (igroup) sollte dem Host-Betriebssystem entsprechen, um die E/A-Ausrichtung beizubehalten und Performance-Probleme zu vermeiden.
 
 
 
@@ -215,7 +203,7 @@ Kostenoptimierung hilft Ihnen, den größtmöglichen Nutzen für Ihr Unternehmen
 
 * *Kalte Datenauslagerung*
 +
-Cold-Data-Tiering aktivieren, um die Auslastung der SSD-Speicher-Tier zu reduzieren. Eine Tiering-Richtlinie auf jedes Volume anwenden, das auf allgemeine Datenspeicherung ausgerichtet ist. Für Datenbank-Volumes Cold-Data-Tiering dort aktivieren, wo es angemessen ist. FSx for ONTAP scannt die Daten kontinuierlich nach kalten Daten und verschiebt diese ohne Unterbrechung in die Capacity Pool-Tier.
+Zur Reduzierung der Auslastung des SSD Storage-Tier sollte Cold-Data-Tiering aktiviert sein. Für jedes auf die allgemeine Datenspeicherung ausgerichtete Volume sollte eine Tiering-Richtlinie gelten. Für Datenbank-Volumes mit Ausnahme primärer SAP HANA Volumes sollte Cold-Data-Tiering gegebenenfalls aktiviert sein. FSx für ONTAP scannt die Daten kontinuierlich auf kalte Daten und verschiebt sie unterbrechungsfrei in das Kapazitätspool-Tier.
 
 * *Speichereffizienzen*
 +
@@ -231,7 +219,7 @@ Alte oder manuell erstellte Snapshots, die nicht mehr benötigt werden, können 
 
 * *Inaktive Blockgeräte*
 +
-Wenn ein Blockgerät sieben Tage lang nicht verwendet wird, empfiehlt es sich, die Blockgerätedaten zu archivieren oder das ungenutzte Blockgerät zu löschen, um Kosten zu senken.
+Wenn ein Blockgerät sieben Tage lang nicht verwendet wird, werden die Blockgerätedaten im Kapazitätspool-Tier archiviert oder das ungenutzte Blockgerät wird gelöscht, um Kosten zu reduzieren.
 
 * *Überdimensionierte SSD-Kapazität*
 +
@@ -239,7 +227,7 @@ Wenn ein Blockgerät sieben Tage lang nicht verwendet wird, empfiehlt es sich, d
 
 * *Inaktive NAS-Volumes*
 +
-Wenn ein NAS-Volume 31 Tage lang nicht verwendet wurde, empfiehlt es sich, das ungenutzte NAS-Volume zu archivieren oder zu löschen, um Kosten zu senken.
+Nach 31 Tagen ohne Nutzung eines NAS-Volume können die Daten auf das Kapazitätspool-Tier archiviert oder das ungenutzte NAS-Volume gelöscht werden, um Kosten zu senken.
 
 * *Klon-Bereinigung*
 +

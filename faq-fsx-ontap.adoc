@@ -61,7 +61,7 @@ Das Hinzufügen von HA-Paaren ist nur für Single-AZ-Dateisysteme der zweiten Ge
 link:add-ha-pairs.html["HA-Paare hinzufügen"].
 
 .Worin besteht der Unterschied zwischen primären und eingeschränkten ONTAP Anmeldeinformationen?
-Ein Dateisystem verwendet standardmäßig primäre ONTAP Anmeldeinformationen, Ihre wichtigsten Anmeldeinformationen für die Verwaltung des Dateisystems. Eingeschränkte Anmeldeinformationen werden nur für KI-Operationen wie Ask Me, Rule builder und Custom dashboards verwendet. Wenn Sie keine eingeschränkten Anmeldeinformationen angegeben haben, erstellt Workload Factory schreibgeschützte ONTAP Anmeldeinformationen für diese Operationen. Die Verwaltung von Anmeldeinformationen erfordert eine Verknüpfung.
+Ein Dateisystem verwendet standardmäßig primäre ONTAP-Anmeldeinformationen, Ihre Hauptanmeldeinformationen für das Managen des Dateisystems. Eingeschränkte Anmeldeinformationen werden nur für KI-Operationen wie Ask Me, Custom rules und Custom dashboards verwendet. Wenn Sie keine eingeschränkten Anmeldeinformationen angegeben haben, erstellt Workload Factory für diese Operationen schreibgeschützte ONTAP-Anmeldeinformationen. Das Managen von Anmeldeinformationen erfordert einen Link.
 
 link:manage-file-system-settings.html["ONTAP Anmeldeinformationen verwalten"]
 

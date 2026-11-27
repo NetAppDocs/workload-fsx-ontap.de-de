@@ -74,6 +74,32 @@ Der Reparaturvorgang wird gestartet. Im Menü „Kontoeinstellungen“ die Optio
 
 
 
+[[customize-a-configuration-as-a-custom-rule]]
+== Anpassen einer Konfiguration als benutzerdefinierte Regel
+
+Ein Abgleich der Architekturprüfung mit dem Standard Ihres Unternehmens sorgt dafür, dass die ursprüngliche Empfehlung weiterhin verfügbar bleibt.
+
+Wenn die Option „Als Regel anpassen“ verfügbar ist, können Sie aus dieser Konfiguration eine benutzerdefinierte Regel erstellen. Der Prompt wird anhand der Konfiguration vorausgefüllt und erst übermittelt, wenn Sie ihn senden.
+
+.Schritte
+. Melden Sie sich mit einem der link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["Konsolenerfahrungen"^]an.
+. Das Menü image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] auswählen und anschließend *Well-architected* auswählen.
+. Die Konfiguration auswählen, die angepasst werden soll.
+. Falls die Option *Als Regel anpassen* verfügbar ist, kann sie ausgewählt werden.
++
+Benutzerdefinierte Regeln öffnen eine Eingabeaufforderung basierend auf Ihrer Konfiguration. Die Eingabeaufforderung wird nicht übermittelt. Die Eingabeaufforderung kann so bearbeitet werden, dass eine andere Ressource, ein anderer Schwellenwert oder eine andere Prüfung verwendet wird.
+
+. Die folgenden Schritte dienen zum Überprüfen des Prompt, zum Validieren der Regel sowie zum Speichern oder Planen der Regel. Die Regel bleibt im Entwurfsstatus, bis Sie sie planen.
++
+link:create-custom-rule.html["Eine benutzerdefinierte Regel erstellen"]
+
+
+
+.Ergebnis
+Die ursprüngliche Konfiguration bleibt im well-architected Dashboard und wird nicht entfernt. Die Regelbeschreibung erläutert, dass die Regel auf dieser Konfiguration basiert. Eine benutzerdefinierte Regel liest ausschließlich Ihre Umgebung. Für die Anwendung der Empfehlung ist eine Aktualisierung der Konfiguration im Dashboard erforderlich.
+
+
+
 [[dismiss-a-configuration-analysis]]
 == Verwerfen einer Konfigurationsanalyse
 

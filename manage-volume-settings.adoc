@@ -1,17 +1,17 @@
 ---
 sidebar: sidebar 
 permalink: manage-volume-settings.html 
-keywords: volume tags, edit volume tags, edit tags, enable immutable files, disable immutable files, lock files, unlock files, storage efficiency change, update storage efficiency 
-summary: Das Ändern von Volume-Workloads, das Bearbeiten von Volume-Tags, das Aktualisieren der Storage-Effizienz und das Managen der Einstellungen für unveränderliche Dateien für FSx for ONTAP Volumes in NetApp Workload Factory. 
+keywords: volume tags, edit volume tags, edit tags, manage mount points, mount points, junction paths, enable immutable files, disable immutable files, lock files, unlock files, storage efficiency change, update storage efficiency 
+summary: Ändern von Volume-Workloads, Managen von Mount-Punkten, Bearbeiten von Volume-Tags, Aktualisieren der Storage-Effizienz und Managen der Einstellungen für unveränderliche Dateien für FSx for ONTAP-Volumes in NetApp Workload Factory. 
 ---
-= Volume-Einstellungen in NetApp Workload Factory verwalten
+= FSx for ONTAP Volume-Einstellungen in NetApp Workload Factory managen
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-Die FSx for ONTAP Volume-Einstellungen in NetApp Workload Factory lassen sich an die Anforderungen Ihres Unternehmens anpassen. Volume-Workloads und Tags können festgelegt werden, um Ressourcen zu kategorisieren, Einstellungen für die Storage-Effizienz können aktualisiert werden, um Speicherplatz und Kosten zu optimieren, und die Einstellungen für unveränderliche Dateien können gemanagt werden, um die Datenaufbewahrung zu steuern und vor unbefugten Änderungen zu schützen.
+Die FSx for ONTAP Volume-Einstellungen in NetApp Workload Factory lassen sich an die Anforderungen Ihres Unternehmens anpassen. Sie können Volume-Workloads und Tags festlegen, um Ressourcen zu kategorisieren, die Einstellungen für die Storage-Effizienz aktualisieren, um Speicherplatz und Kosten zu optimieren, Mount-Punkte (Verbindungspfade) managen, um zu steuern, wo Volumes eingebunden werden, und die Einstellungen für unveränderliche Dateien managen, um die Datenaufbewahrung zu steuern und vor unbefugten Änderungen zu schützen.
 
 
 
@@ -25,9 +25,25 @@ Die Workloads eines Volumes werden an die vorgesehenen Anwendungsfälle angepass
 . Wählen Sie das Menü aus image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] und wählen Sie dann *Speicher* aus.
 . Im Menü „Speicher“ die Option *Volumes explorer* auswählen.
 . Im Aktionsmenü wird das Volume ausgewählt, für das die Arbeitslast aktualisiert werden soll.
-. *Advanced actions* und anschließend *Change workloads* auswählen.
+. Unter *Erweiterte Aktionen* kann anschließend *Workloads ändern* ausgewählt werden.
 . Im Dialogfeld „Workloads ändern“ werden die richtigen Workloads für das Volume ausgewählt.
 . Wählen Sie *Übernehmen*, um die Änderungen zu speichern.
+
+
+
+
+[[manage-mount-points-junction-paths]]
+== Mount-Punkte managen (Verbindungspfade)
+
+Verwaltung der Einhängeorte von Volumes in einem Storage VM Namespace. Workload Factory prüft Abhängigkeiten, bevor ein Volume ausgehängt wird. Sie können ein Volume, unter dem andere Volumes eingehängt sind, nicht aushängen, und Sie erhalten eine Warnung, wenn das Volume SMB-Freigaben hat.
+
+.Schritte
+. Melden Sie sich mit einem der link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["Konsolenerfahrungen"^]an.
+. Wählen Sie das Menü aus image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] und wählen Sie dann *Speicher* aus.
+. Im Menü „Speicher“ die Option *Volumes explorer* auswählen.
+. Im Aktionsmenü lässt sich das Volume auswählen, für das Mountpunkte gemanagt werden.
+. Es folgt die Auswahl von *Advanced actions* und anschließend *Manage mount points*.
+. Auf der Seite „Mountpunkte verwalten“ können Sie den Mountpunkt (Verbindungspfad) für das Volume einbinden, aushängen oder ändern.
 
 
 
@@ -42,7 +58,7 @@ Tags können Ihnen dabei helfen, Ihre Ressourcen zu kategorisieren.  Sie können
 . Wählen Sie das Menü aus image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] und wählen Sie dann *Speicher* aus.
 . Im Menü „Speicher“ die Option *Volumes explorer* auswählen.
 . Wählen Sie das Aktionsmenü für das Volume aus, für das Sie Tags ändern möchten.
-. Wählen Sie *Basic actions* und dann *Edit Volume Tags*.
+. Die Optionen *Basic actions* und anschließend *Edit volume tags* auswählen.
 . Fügen Sie auf der Seite Volume-Tags bearbeiten Tags hinzu, bearbeiten oder entfernen Sie Tags.
 +
 Die maximale Anzahl von Tags, die Sie auf ein Volume anwenden können, beträgt 50.
@@ -57,7 +73,7 @@ Die maximale Anzahl von Tags, die Sie auf ein Volume anwenden können, beträgt 
 
 Die Speichereffizienzeinstellung kann nach der Volume-Erstellung aktualisiert werden.
 
-Die Storage-Effizienzfunktionen umfassen Deduplizierung, Datenkomprimierung und Data-Compaction, um eine optimale Speicherersparnis mit einer FlexVol volume zu erzielen. Deduplizierung eliminiert doppelte Datenblöcke. Bei der Datenkomprimierung werden die Datenblöcke komprimiert, damit sie die erforderliche Menge an physischem Storage reduzieren können. Data-Compaction speichert mehr Daten in weniger Speicherplatz und steigert somit die Storage-Effizienz.
+Die Funktion zur Storage-Effizienz umfasst Deduplizierung, Datenkomprimierung und Datenverdichtung, um auf einem FlexVol volume optimale Platzeinsparungen zu erzielen. Die Deduplizierung entfernt doppelte Datenblöcke. Die Datenkomprimierung komprimiert die Datenblöcke, um den erforderlichen physischen Storage zu reduzieren. Die Datenverdichtung speichert mehr Daten auf weniger Raum, um die Storage-Effizienz zu erhöhen.
 
 Wenn Sie beim Erstellen eines Volumes die Storage-Effizienz nicht aktivieren möchten, können Sie die Einstellungen für potenzielle Platz- und Kosteneinsparungen jederzeit aktivieren.
 
@@ -78,7 +94,7 @@ Volumes verwenden Thin Provisioning, unabhängig davon, ob Sie Storage-Effizienz
 [[manage-immutable-files-for-a-volume-in-netapp-workload-factory]]
 == Verwalten unveränderlicher Dateien für ein Volume in NetApp Workload Factory
 
-Wenn diese Funktion aktiviert ist, können Sie bestimmte unveränderliche Dateieinstellungen für ein Volume aktualisieren, z. B. Aufbewahrungsrichtlinien und -Zeiträume, Autofeststellungszeitraum und Modus zum Anhängen von Volumes.
+Wenn die Funktion für unveränderliche Dateien für ein Volume aktiviert ist, können Sie Einstellungen wie die Aufbewahrungsrichtlinie und -zeiträume, den Autocommit-Zeitraum und den Volume Anfügemodus aktualisieren.
 
 Unveränderliche Dateien können nur während link:create-volume.html["Volume-Erstellung"] aktiviert werden.
 
@@ -88,12 +104,12 @@ Unveränderliche Dateien können nur während link:create-volume.html["Volume-Er
 . Im Menü „Speicher“ die Option *Volumes explorer* auswählen.
 . Wählen Sie das Aktionsmenü des Volumes aus, das aktualisiert werden soll.
 . Wählen Sie *Data Protection actions* und dann *Manage Immanable files*.
-. Auf der Seite „unveränderliche Dateien verwalten“ können Sie Folgendes aktualisieren:
+. Auf der Seite „Unveränderliche Dateien verwalten“ erfolgt die Aktualisierung der folgenden Angaben:
 +
-** *Aufbewahrungsfrist*: Wählen Sie *nicht spezifiziert* oder *Zeitraum angeben*.
+** *Aufbewahrungsfrist*: *Nicht angegeben* oder *Zeitraum angeben* auswählen.
 +
 *** *Nicht spezifiziert*: Die standardmäßige Mindestlaufzeit beträgt 0 Jahre und die standardmäßige Höchstlaufzeit beträgt 30 Jahre.
-*** *Zeitraum angeben*: Option zum Definieren der Aufbewahrungsrichtlinie, der Mindest- und Höchstzeiträume, der Autocommit-Funktion und der Volume Append-Funktion. Geben Sie folgende Informationen an:
+*** *Zeitraum festlegen*: Festzulegen sind die Aufbewahrungsrichtlinie, die minimale und maximale Aufbewahrungsdauer, die Autocommit-Funktion und die Volume-Anhängemodus-Funktion. Anzugeben sind folgende Details:
 +
 **** *Aufbewahrungsrichtlinie*: Diese Frist muss größer oder gleich der Mindestaufbewahrungsfrist und kleiner oder gleich der maximalen Aufbewahrungsfrist sein.
 **** *Mindest- und Höchstzeiträume*: Legen Sie die Mindest- und Höchstzeiträume fest, um Dateien in diesem Volume in einen unveränderlichen WORM-Zustand zu versetzen.
@@ -101,9 +117,9 @@ Unveränderliche Dateien können nur während link:create-volume.html["Volume-Er
 
 
 
-** *Autocommit*: Aktivieren oder deaktivieren Sie die Funktion, um Dateien, die während der Autocommit-Periode nicht geändert wurden, automatisch an WORM zu übergeben.
-** *Privilegiertes Löschen*: Aktivieren oder deaktivieren Sie die Funktion.  Durch Aktivieren der Funktion kann ein SnapLock Administrator ein nicht abgelaufenes WORM-Volume löschen.  Diese Funktion wird nur im Enterprise-Aufbewahrungsmodus unterstützt.
-** *Volume Append-Modus*: Diese Funktion kann aktiviert oder deaktiviert werden. Durch das Aktivieren des Volume Append-Modus können WORM-Dateien um neue Inhalte ergänzt werden.
+** *Autocommit*: Mit dieser Option können Sie die Funktion aktivieren oder deaktivieren, um Dateien automatisch in WORM zu übernehmen, wenn sie während des Autocommit-Zeitraums nicht geändert wurden.
+** *Privilegiertes Löschen*: Mit dieser Funktion lässt sich die Funktion aktivieren oder deaktivieren. Durch Aktivieren der Funktion kann ein SnapLock Administrator ein noch nicht abgelaufenes WORM-Volume löschen. Diese Funktion wird nur im Enterprise Aufbewahrungsmodus unterstützt.
+** *Volume append mode*: Aktivierung oder Deaktivierung der Funktion. Die Aktivierung des Volume append mode ermöglicht das Hinzufügen neuer Inhalte zu WORM-Dateien.
 
 
 . Wählen Sie *Anwenden*.

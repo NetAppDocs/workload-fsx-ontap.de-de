@@ -21,7 +21,7 @@ Mit benutzerdefinierten Regeln können Sie Ihre eigenen Architekturstandards sow
 [[overview]]
 == Überblick
 
-Mit dem Errichter lassen sich benutzerdefinierte Regeln in einfacher Sprache erstellen. Diese Regeln werden für alle Ihre Ressourcen geprüft. Benutzerdefinierte Regeln helfen dabei, die Standards, Risikogrenzen und betrieblichen Anforderungen Ihres Unternehmens durchzusetzen, die von Standardregeln möglicherweise nicht abgedeckt werden.
+Benutzerdefinierte Regeln ermöglichen es Ihnen, Prüfungen in einfacher Sprache zu erstellen. Diese Regeln werden für alle Ihre Ressourcen überprüft. Benutzerdefinierte Regeln unterstützen Sie dabei, die Standards, Risikogrenzen und betrieblichen Anforderungen Ihres Unternehmens durchzusetzen, die von Standardregeln möglicherweise nicht abgedeckt werden. Sie können eine benutzerdefinierte Regel ausgehend von einer unterstützten Well-Architected-Konfiguration starten. Die ursprüngliche Konfiguration bleibt erhalten, und die neue Regel beginnt als Entwurf, bis Sie sie planen. Sie können eine Benachrichtigung erhalten, wenn eine geplante Regel abgeschlossen ist. link:manage-custom-rules.html["Benutzerdefinierte Regeln verwalten"]
 
 
 NOTE: Wenn Ihr Kontoadministrator die KI-Funktionen deaktiviert hat, können Sie keine neuen Regeln erstellen oder bestehende Regeln bearbeiten. Alle bereits geplanten Regeln werden weiterhin ausgeführt. link:https://docs.netapp.com/us-en/workload-setup-admin/manage-genai-features.html["Informationen zur Verwaltung von KI-Funktionen"^].
@@ -60,6 +60,7 @@ Link oder Agent:: Nur für Regeln erforderlich, die direkt eine Verbindung zu ON
 * Jede Regel prüft nur einen Ressourcentyp, kann aber auf eine Vielzahl von Ressourcen angewendet werden. Beispielsweise kann eine Regel Volumes in mehreren Regionen, in allen Regionen oder in mehreren Konten auswerten. Für die Auswertung verschiedener Ressourcentypen sind separate Regeln erforderlich.
 * Regeln laufen höchstens einmal pro Stunde, um übermäßiges Scannen zu verhindern.
 * Regeln können Ihre Umgebung nur lesen und keine Änderungen vornehmen.
+* Eine benutzerdefinierte Regel, die aus einer nach bewährten Architekturprinzipien aufgebauten Konfiguration erstellt wurde, ändert diese Konfiguration nicht und verwirft sie auch nicht.
 * Sie können diese Einstellungen später im Regelkatalog aktualisieren.
 
 

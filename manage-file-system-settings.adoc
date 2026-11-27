@@ -39,7 +39,7 @@ Die maximale Anzahl von Tags, die Sie einem Dateisystem zuweisen können, beträ
 [[manage-ontap-credentials]]
 == ONTAP Anmeldeinformationen verwalten
 
-Verwaltung der ONTAP-Anmeldeinformationen für ein FSx for ONTAP Dateisystem in NetApp Workload Factory. Workload Factory hat zwei Arten von Anmeldeinformationen: primäre und eingeschränkte. Standardmäßig verwendet das Dateisystem die primären ONTAP-Anmeldeinformationen. Eingeschränkte Anmeldeinformationen werden nur für KI-Operationen (AIOps) wie Ask Me, Rule builder und benutzerdefinierte Dashboards verwendet. Optional kann ein Satz eingeschränkter Anmeldeinformationen hinzugefügt werden, und jeder der beiden Sätze kann jederzeit aktualisiert werden.
+Management von ONTAP-Anmeldeinformationen für ein FSx for ONTAP Dateisystem in NetApp Workload Factory. Workload Factory verfügt über zwei Arten von Anmeldeinformationen: primäre und eingeschränkte. Standardmäßig verwendet das Dateisystem die primären ONTAP-Anmeldeinformationen. Eingeschränkte Anmeldeinformationen werden nur für KI-Vorgänge (AIOps) wie Ask Me, Custom rules und Custom dashboards verwendet. Optional kann ein Satz eingeschränkter Anmeldeinformationen hinzugefügt werden, und beide Sätze können jederzeit aktualisiert werden.
 
 Folgende Aufgaben sind möglich:
 

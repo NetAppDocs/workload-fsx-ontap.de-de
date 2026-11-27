@@ -14,7 +14,7 @@ summary: In NetApp Workload Factory kann eine benutzerdefinierte Architekturrege
 
 
 [role="lead"]
-Benutzerdefinierte Regeln ermöglichen die Überprüfung Ihrer FSx for ONTAP-Ressourcen in Workload Factory anhand der Standards Ihres Unternehmens. Jede Regel lässt sich in einfacher Sprache beschreiben, und der KI-Regel Errichter wandelt Ihre Anfrage in eine validierte Regel um.
+Mit benutzerdefinierten Regeln lassen sich Ihre FSx for ONTAP-Ressourcen in Workload Factory anhand der Standards Ihres Unternehmens überprüfen. Jede Regel lässt sich in einfacher Sprache beschreiben, und Workload Factory wandelt die Anfrage in eine validierte Regel um.
 
 .Über diese Aufgabe
 Der Prozess zum Einrichten von Regeln führt Sie durch jeden Schritt: die Erstellung der Regel, die Überprüfung, wie die KI sie verstanden hat, und die Kontrolle der Ergebnisse vor der Planung regelmäßiger Überprüfungen. Sie behalten während des gesamten Prozesses die Kontrolle. Das System schlägt auf Grundlage Ihres Prompt eine Regel vor, aber es geschieht nichts, bis Sie sie genehmigen.
@@ -34,11 +34,16 @@ NOTE: Wenn Ihr Kontoadministrator die KI-Funktionen deaktiviert hat, wird eine M
 [[create-a-rule]]
 == Regel erstellen
 
+Beschreiben Sie die gewünschte Überprüfung, damit Sie die Regel vor der Ausführung auf Ihren Ressourcen prüfen können.
+
 .Schritte
 . Melden Sie sich mit einem der link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["Konsolenerfahrungen"^]an.
-. Sie wählen das Menü image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] und anschließend *Well-architected* > *Rule Errichter*.
+. Anschließend erfolgt im Menü image:workloads-menu-icon.png["Über das Hamburger-Menüsymbol kann man zu Workloads wie Speicher, EDA, KI, Datenbanken, VMware und Administration navigieren."] die Auswahl von *Gut strukturiert* > *Benutzerdefinierte Regeln*.
 +
-Wenn Sie den Errichter öffnen, werden Beispielaufforderungen angezeigt, die beim Schreiben Ihrer benutzerdefinierten Regel unterstützen. Es besteht die Möglichkeit, *Aufforderung kopieren* auszuwählen, um eine Beispielaufforderung in das Textfeld des KI-Dialogs zu übernehmen.
+Wenn Sie „Benutzerdefinierte Regeln“ öffnen, werden Ihnen Beispielaufforderungen angezeigt, die Ihnen beim Schreiben Ihrer benutzerdefinierten Regel helfen. Sie können „Aufforderung kopieren“ auswählen, um eine Beispielaufforderung in das Textfeld des KI-Dialogs zu kopieren.
+
++
+Wenn Sie benutzerdefinierte Regeln aus einer well-architected Konfiguration geöffnet haben, ist der Prompt bereits ausgefüllt und wird nicht übermittelt. Vor dem Fortfahren ist der Prompt zu bearbeiten.
 
 . Geben Sie im Feld *Regel erstellen* Ihre Regelbeschreibung in natürlicher Sprache ein. Seien Sie so spezifisch wie möglich in Bezug auf:
 +
@@ -59,7 +64,7 @@ Die KI analysiert Ihre Eingabeaufforderung und generiert eine Regeldefinition.
 [[review-the-ai-interpretation]]
 == KI-Interpretation überprüfen
 
-Der Regelgenerator zeigt Folgendes an:
+Die Seite zeigt Folgendes an:
 
 Geparste Interpretation:: Wie die KI Ihre Eingabe in einfacher Sprache verstanden hat.
 Regeldefinition:: Die strukturierte Regel umfasst Ressourcentyp, Bedingungslogik und Bewertungskriterien.
@@ -123,7 +128,7 @@ Nachdem Sie Ihre Regel validiert haben, können Sie sie als Entwurf speichern od
 
 
 .Ergebnis
-Ihre benutzerdefinierte Regel wird erstellt und im Regelkatalog aufgeführt. Wenn Sie einen Zeitplan festlegen, prüft die Regel Ihre FSx for ONTAP Ressourcen mit der angegebenen Häufigkeit. Wenn Sie die Regel später bearbeiten, führt Sie das System durch dieselben Schritte, Chat, Überprüfung, Genehmigung und Validierung, bevor Sie die aktualisierte Version speichern.
+Ihre benutzerdefinierte Regel wird erstellt und im Regelkatalog aufgeführt. Wenn Sie einen Zeitplan festlegen, prüft die Regel Ihre FSx for ONTAP Ressourcen in der angegebenen Häufigkeit. Wenn Sie mit einer well-architected Konfiguration begonnen haben, weist die Regelbeschreibung darauf hin, dass die Regel auf dieser Konfiguration basiert. Die ursprüngliche Konfiguration wird nicht geändert oder entfernt. Wenn Sie die Regel später bearbeiten, führt Sie das System durch dieselben Schritte, Chat, Überprüfung, Genehmigung und Validierung, bevor Sie die aktualisierte Version speichern.
 
 
 
