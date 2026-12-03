@@ -80,7 +80,7 @@ Zuverlässigkeit gewährleistet, dass Arbeitslasten ihre beabsichtigten Funktion
 
 * *Volume Backups*
 +
-Die Sicherung Ihrer Volumes unterstützt die Einhaltung von Aufbewahrungs- und Compliance-Anforderungen. Verwenden Sie Volume-Backups, um automatisierte Backups und Aufbewahrung für Ihre Daten einzurichten.
+Mit FSx for ONTAP backup lassen sich Ihre Volumes sichern, um eine zentral verwaltete, automatisierte Backup- und Aufbewahrungsstrategie zu implementieren. Dies unterstützt Anforderungen an Datenaufbewahrung und Compliance.
 
 * *Snapshot Policy*
 +
@@ -88,7 +88,7 @@ Lokale Snapshots für effiziente Datensicherung und schnelle Wiederherstellung e
 
 * *Applikationskonsistente Snapshots*
 +
-Für Datenbankumgebungen empfiehlt sich die Verwendung applikationskonsistenter Snapshots mit NetApp SnapCenter, um präzise und zuverlässige Momentaufnahmen Ihrer Volume-Daten zu einem bestimmten Zeitpunkt zu erstellen. Dies trägt zu einem reibungslosen Betrieb Ihrer Anwendungen und zum Schutz Ihrer Daten bei. SnapCenter vereinfacht die Erstellung von Backups und unterstützt die schnelle und korrekte Wiederherstellung von Daten, wodurch Ausfallzeiten reduziert und Ihre wichtigsten Workloads geschützt werden.
+Für Datenbankumgebungen empfiehlt sich die Verwendung applikationskonsistenter Snapshots mit NetApp SnapCenter, um zu einem bestimmten Zeitpunkt präzise und zuverlässige Snapshots Ihrer Volume-Daten zu erstellen. Dies trägt dazu bei, dass Ihre Applikationen reibungslos ausgeführt werden und Ihre Daten geschützt bleiben. SnapCenter vereinfacht Backups und unterstützt eine schnelle und korrekte Wiederherstellung von Daten, wodurch Ausfallzeiten reduziert und Ihre wichtigsten Workloads geschützt werden. Der Schutz von SAP HANA Datenvolumes erfolgt mit applikationskonsistenten Snapshots unter Verwendung des SnapCenter Plug-in für SAP HANA oder von SAP HANA Datensnapshots.
 
 * *Regionenübergreifende Replikation*
 +
@@ -118,6 +118,14 @@ Storage VMs, die DNS verwenden, benötigen mindestens zwei DNS-Server, und Stora
 +
 Für SAP HANA, MySQL und PostgreSQL Volumes trägt die Einstellung der Snapshot-Richtlinie auf „None“ zur Senkung der Storage-Kosten und zur Verbesserung der Performance aktiver Datenbankdaten bei.
 
+* *Deployment in einer einzelnen Availability Zone*
++
+SAP HANA-Daten- und Protokoll-Volumes befinden sich auf einem Single-AZ-Dateisystem. Welches Availability Zone Deployment vorliegt, hängt von dem Dateisystem ab, das das Volume enthält.
+
+* *Volumenanzahl*
++
+Vor Erreichen des Volume-Limits des Dateisystems sollte die Anzahl der Volumes im Dateisystem reduziert und auf das Hinzufügen weiterer verzichtet werden. Kubernetes kann keine neuen persistenten Volumes erstellen, sobald das Limit erreicht ist.
+
 
 
 
@@ -129,7 +137,11 @@ Sicherheit betont den Schutz von Daten, Systemen und Vermögenswerten durch Risi
 
 * *Schutz vor Ransomware (ARP/AI)*
 +
-Die Aktivierung von NetApp Autonomous Ransomware Protection with AI (ARP/AI) auf Volumes schützt diese vor Ransomware-Bedrohungen. Workload Factory empfiehlt die Aktivierung von ARP/AI für alle Volumes.
+Die Aktivierung von NetApp Autonomous Ransomware Protection with AI (ARP/AI) auf Volumes schützt Ihre Volumes vor Ransomware-Bedrohungen. Diese Empfehlung gilt nicht für SAP HANA-Daten- und Protokollvolumes, für die es eine eigene Empfehlung gibt.
+
+* *Schutz vor Ransomware für SAP HANA*
++
+ARP/AI sollte auf den SAP HANA-Daten- und Protokoll-Volumes deaktiviert und diese mit manipulationssicheren SnapCenter Snapshots geschützt werden. ARP/AI kann aktiviert bleiben `/hana/shared`.
 
 * *Nicht autorisierter iSCSI-Volume-Zugriff*
 +
@@ -138,6 +150,10 @@ Volumes, die Anwendungsdaten über iSCSI bereitstellen, sollten nicht gleichzeit
 * *ARP/AI-Erkennungslücke bei mehreren Geräten*
 +
 ARP/AI bietet vollständigen Schutz, wenn an ein Volume nur ein Blockgerät angeschlossen ist. Wenn an ein Volume mehrere Blockgeräte angeschlossen sind, verschiebt Workload Factory diese auf neue Volumes, sodass jedes Volume nur noch ein Blockgerät enthält.
+
+* *Bidirektionales CHAP für Kubernetes iSCSI-Backends*
++
+Für Trident iSCSI-Backends sorgt die bidirektionale CHAP-Authentifizierung dafür, dass sich iSCSI-Initiator und -Ziel gegenseitig authentifizieren. Dies verhindert, dass nicht autorisierte Hosts iSCSI-Sitzungen mit der Storage VM aufbauen.
 
 * *Deaktivierung `showmount` auf der Applikation Storage VM*
 +
@@ -158,7 +174,7 @@ Mit dem automatischen Kapazitätsmanagement wird regelmäßig sichergestellt, da
 
 * *Freier Volumenkapazitätsspielraum*
 +
-Die Volume-Auslastung sollte unter 80 % gehalten werden, um potenzielle Auswirkungen auf das lesen/schreiben von Anwendungen zu vermeiden. Die Kapazität kann manuell oder mit der automatischen Größenanpassung des Volumes erhöht werden.
+Die Volume-Auslastung sollte unter 80 % bleiben, um potenzielle Beeinträchtigungen beim Lesen/Schreiben von Applikationen zu vermeiden. Die Kapazität lässt sich manuell oder mit volume autogrow erhöhen. Bei Volumes, die als Backend für Kubernetes Persistent Volumes dienen, sollte die PVC erweitert oder statt einer Größenänderung des Volumes im Storage eine Trident Autogrow policy verwendet werden.
 
 * *FlexCache Schreibmodus*
 +
@@ -188,6 +204,18 @@ Thin Provisioning für FSx for ONTAP Volumes, die Datenbankinstanzen hosten, kon
 +
 Vor der Verwendung mit AWS MGN ist für FSx for ONTAP Dateisysteme die Konfiguration der erforderlichen AWS Transform MGN (MGN) Konnektivitäts- und API-Authentifizierungseinstellungen erforderlich.
 
+* *Dedizierte Kubernetes Storage VM*
++
+Eine dedizierte Storage VM für Kubernetes-Workloads erleichtert die Verwaltung. Wenn Kubernetes Storage getrennt gehalten wird, vereinfacht dies die Richtlinienkonfiguration und trägt dazu bei, konsistente Storage-Einstellungen sicherzustellen.
+
+* *Trident für persistente Kubernetes Volumes verwenden*
++
+Die Provisionierung persistenter Kubernetes Volumes mit NetApp Trident ermöglicht Kubernetes die Verwaltung des gesamten Volume-Lebenszyklus.
+
+* *Dedizierte Storage VM für SAP HANA*
++
+Für SAP HANA sollte eine dedizierte Storage VM verwendet werden, damit die HANA-E/A von anderen Workloads getrennt bleibt.
+
 * *Initiatorgruppen-Betriebssystem mit dem Host abgleichen*
 +
 Der OS-Typ der Initiatorgruppe (igroup) sollte dem Host-Betriebssystem entsprechen, um die E/A-Ausrichtung beizubehalten und Performance-Probleme zu vermeiden.
@@ -215,11 +243,11 @@ Alle manuell erstellten Backups von gelöschten Volumes sowie alle Backups, die 
 
 * *Ablauf der Snapshot*
 +
-Alte oder manuell erstellte Snapshots, die nicht mehr benötigt werden, können gelöscht werden. Das Entfernen dieser Snapshots kann Kosten senken und die Datenmenge reduzieren, insbesondere wenn sie nicht für die SLA oder Wiederherstellungsanforderungen erforderlich sind.
+Alte oder manuell erstellte Snapshots, die nicht mehr benötigt werden, können entfernt werden. Das kann Kosten senken und für weniger Unübersichtlichkeit sorgen, insbesondere wenn sie für Ihre SLA oder Wiederherstellungsanforderungen nicht erforderlich sind. Bei Kubernetes Volume Snapshots ist das Löschen des VolumeSnapshot in Kubernetes erforderlich, damit Kubernetes und der Storage synchron bleiben.
 
 * *Inaktive Blockgeräte*
 +
-Wenn ein Blockgerät sieben Tage lang nicht verwendet wird, werden die Blockgerätedaten im Kapazitätspool-Tier archiviert oder das ungenutzte Blockgerät wird gelöscht, um Kosten zu reduzieren.
+Wenn ein Blockgerät sieben Tage lang nicht verwendet wird, werden die Blockgerätedaten im Kapazitätspool-Tier archiviert oder das ungenutzte Blockgerät wird gelöscht, um Kosten zu reduzieren. Bei Blockgeräten, die Kubernetes Persistent Volumes zugrunde liegen, können die Daten archiviert oder die Persistent Volumes in Kubernetes entfernt werden.
 
 * *Überdimensionierte SSD-Kapazität*
 +
@@ -227,7 +255,11 @@ Wenn ein Blockgerät sieben Tage lang nicht verwendet wird, werden die Blockger�
 
 * *Inaktive NAS-Volumes*
 +
-Nach 31 Tagen ohne Nutzung eines NAS-Volume können die Daten auf das Kapazitätspool-Tier archiviert oder das ungenutzte NAS-Volume gelöscht werden, um Kosten zu senken.
+Nach 31 Tagen ohne Nutzung eines NAS Volumes empfiehlt es sich, die Daten in das Tier des Kapazitätspools zu archivieren oder das ungenutzte NAS Volume zu löschen, um Kosten zu senken. Bei Volumes, die als Backing für Kubernetes Persistent Volumes dienen, empfiehlt es sich, die Daten zu archivieren oder die Persistent Volumes in Kubernetes zu entfernen.
+
+* *Trident Provisionierungsmodell*
++
+Für groß angelegte Kubernetes-Umgebungen trägt Trident NAS Economy Provisionierung zur Verbesserung der Storage Effizienz und zur Reduzierung des Aufwands für die Volumenverwaltung bei.
 
 * *Klon-Bereinigung*
 +
@@ -254,7 +286,34 @@ Rebalancieren Sie Ihre FlexVol Volumes, um die Effizienz zu verbessern. Nach dem
 +
 Durch die Aktivierung des koordinierten Speicherplatzmanagements lässt sich das Risiko verringern, dass einem Volume der Speicherplatz ausgeht. Ohne diese Funktion können unerwartetes Daten- oder Snapshot-Wachstum ein Volume füllen, was zu Schreibfehlern und Beeinträchtigungen von Anwendungen führt.
 
+* *QoS-Richtlinie für persistente Kubernetes-Volumes*
++
+QoS-Richtlinien für persistente Kubernetes Volumes sorgen dafür, dass eine einzelne Arbeitslast nicht zu viel Storage belegt und die Applikation Performance konsistent bleibt.
 
+* *Maximale Übertragungsgröße für NFS TCP*
++
+Die maximale NFS-TCP-Übertragungsgröße auf  `262144` für Storage VMs festlegen, die SAP HANA bereitstellen.
+
+* *Separate Storage VMs für Daten- und Protokollvolumes*
++
+SAP HANA-Daten- und Protokoll-Volumes stammen von separaten Storage VMs. Es fallen keine zusätzlichen Kosten an.
+
+* *Volume-Stil*
++
+Für SAP HANA-Daten, -Protokolle und gemeinsam genutzte Daten kommen FlexVol Volumes zum Einsatz.
+
+* *Dedizierte Volumes*
++
+Für SAP HANA-Daten, -Log und -Shared sind separate Volumes erforderlich. `/hana/data` und `/hana/log` benötigen jeweils ein eigenes Volume. `/hana/shared` und `/usr/sap` können sich ein Volume teilen.
+
+* *Platzierung des Subnetzes*
++
+Für die EC2-Instanz, auf der SAP HANA ausgeführt wird, ist dasselbe Subnetz zu verwenden wie für das Dateisystem, das das Volume enthält (das bevorzugte Subnetz des Dateisystems).
+
+
+
+.Wie es weiter geht
+link:improve-configurations.html["Sorgfältig konzipierte Filesystem-Konfigurationen implementieren"]
 
 .Wie es weiter geht
 link:improve-configurations.html["Sorgfältig konzipierte Filesystem-Konfigurationen implementieren"]
