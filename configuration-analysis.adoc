@@ -203,7 +203,7 @@ Kostenoptimierung hilft Ihnen, den größtmöglichen Nutzen für Ihr Unternehmen
 
 * *Kalte Datenauslagerung*
 +
-Zur Reduzierung der Auslastung des SSD Storage-Tier sollte Cold-Data-Tiering aktiviert sein. Für jedes auf die allgemeine Datenspeicherung ausgerichtete Volume sollte eine Tiering-Richtlinie gelten. Für Datenbank-Volumes mit Ausnahme primärer SAP HANA Volumes sollte Cold-Data-Tiering gegebenenfalls aktiviert sein. FSx für ONTAP scannt die Daten kontinuierlich auf kalte Daten und verschiebt sie unterbrechungsfrei in das Kapazitätspool-Tier.
+Cold Data Tiering sollte aktiviert werden, um die Auslastung des SSD Storage-Tiers zu reduzieren. Eine Tiering-Richtlinie sollte auf jedes Volume angewendet werden, das für die allgemeine Datenspeicherung vorgesehen ist. Für Datenbankvolumes außer den primären SAP HANA Volumes sollte Cold Data Tiering gegebenenfalls aktiviert werden. Für SAP HANA Daten-, Protokoll- und gemeinsam genutzte Volumes sollte die Tiering-Richtlinie "None" verwendet werden, damit aktive Datenbankdaten auf High-Performance-Storage verbleiben. FSx for ONTAP scannt die Daten kontinuierlich auf kalte Daten und verschiebt sie unterbrechungsfrei in das Kapazitätspool-Tier.
 
 * *Speichereffizienzen*
 +
